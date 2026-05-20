@@ -23,34 +23,26 @@ double trapezoidal(double a, double b, int n, double h) {
 }
 
 int main() {
-    // Исходные данные для Варианта 15
-    double a = 0.0;    // Левая граница отрезка
-    double b = M_PI;   // Правая граница отрезка (pi)
-    int n = 100;       // Количество разбиений по заданию
+    double a = 0.0;
+    double b = M_PI;
+    int n = 100;
 
-    // Шаг интегрирования
     double h = (b - a) / n;
 
-    // Вычисление точного значения
     double exact = exact_integral(a, b);
 
-    // Вычисление численных значений методами
     double res_trap = trapezoidal(a, b, n, h);
 
     // Расчет абсолютных погрешностей: Delta = |I_точный - I_численный|
     double delta_trap = fabs(exact - res_trap);
 
-    // Вывод результатов на экран
-    printf("==================================================\n");
-    printf(" Численное интегрирование. Вариант 15\n");
-    printf(" Функция: sin(2x) + 3 на отрезке [0, pi]\n");
-    printf(" Количество разбиений (n): %d, Шаг (h): %.5f\n", n, h);
-    printf("==================================================\n");
+    printf("Функция: sin(2x) + 3 на отрезке [0, pi]\n");
+    printf("Количество разбиений (n): %d, Шаг (h): %.5f\n", n, h);
     printf("Точное значение (Ньютон-Лейбниц): %.8f\n\n", exact);
 
-    printf("   Метод трапеций:\n");
-    printf("   Результат:    %.8f\n", res_trap);
-    printf("   Погрешность:  %.8e\n\n", delta_trap);
+    printf("Метод трапеций:\n");
+    printf("Результат: %.8f\n", res_trap);
+    printf("Погрешность: %.8e\n\n", delta_trap);
 
     return 0;
 }
